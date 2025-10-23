@@ -1,0 +1,29 @@
+{
+  "name": "ojek-online-app",
+  "version": "1.0.0",
+  "description": "Complete Ojek Online Application with Driver App, Passenger App, and Admin Dashboard",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:admin\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:admin": "cd admin-dashboard && PORT=4001 npm start",
+    "pm2:start": "pm2 start ecosystem.config.js",
+    "pm2:stop": "pm2 stop ecosystem.config.js",
+    "pm2:restart": "pm2 restart ecosystem.config.js",
+    "pm2:delete": "pm2 delete ecosystem.config.js",
+    "pm2:logs": "pm2 logs",
+    "pm2:monit": "pm2 monit",
+    "pm2:status": "pm2 status",
+    "build": "npm run build:backend && npm run build:admin",
+    "build:backend": "cd backend && npm run build",
+    "dev:customer": "cd customer-app && npm start",
+    "build:customer": "cd customer-app && npm run build:android",
+    "install:all": "npm install && cd backend && npm install && cd ../admin-dashboard && npm install && cd ../driver-app && npm install && cd ../passenger-app && npm install && cd ../merchant-app && npm install && cd ../customer-app && npm install"
+  },
+  "keywords": ["ojek", "online", "transportation", "ride-sharing"],
+  "author": "Ojek Online Team",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
